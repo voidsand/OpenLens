@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        width: 320px;
+        min-height: 250px;
+        font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        background-color: #f9fafb;
+        color: #1f2937;
+        margin: 0;
+        padding: 16px;
+      }
+      h1 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .logo {
+        font-size: 18px;
+        color: #4f46e5;
+      }
+      #status {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card {
+        background: white;
+        border-radius: 8px;
+        padding: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        margin-bottom: 12px;
+        border-left: 4px solid #4f46e5;
+      }
+      .card h2 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+        color: #111827;
+      }
+      .card p {
+        font-size: 13px;
+        margin: 0;
+        line-height: 1.6;
+        color: #4b5563;
+      }
+      button {
+        background-color: #4f46e5;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        width: 100%;
+        transition: background-color 0.2s;
+        margin-top: 8px;
+      }
+      button:hover {
+        background-color: #4338ca;
+      }
+      button:disabled {
+        background-color: #9ca3af;
+        cursor: not-allowed;
+      }
+      .input-group {
+        margin-bottom: 12px;
+      }
+      .input-group label {
+        display: block;
+        font-size: 12px;
+        color: #6b7280;
+        margin-bottom: 4px;
+      }
+      .input-group input {
+        width: 100%;
+        padding: 6px;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        font-size: 12px;
+        box-sizing: border-box;
+      }
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        color: #6b7280;
+      }
+      .result {
+        display: none;
+      }
+      .error {
+        color: #ef4444;
+        font-size: 12px;
+        margin-top: 8px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1><span class="logo">👁️</span> OpenLens: 破茧</h1>
+    <div id="status">正在读取页面...</div>
+    
+    <div id="initial-view">
+      <div class="input-group">
+        <label for="api-key">Gemini API Key (首次使用请填入)</label>
+        <input type="password" id="api-key" placeholder="在此粘贴您的 API Key">
+      </div>
+      <div class="input-group">
+        <label for="model-name">模型名称 (Model ID)</label>
+        <input type="text" id="model-name" value="gemini-2.5-flash" placeholder="如: gemini-1.5-flash">
+      </div>
+      <button id="analyze-btn">打破信息茧房 🔨</button>
+      <div id="error-msg" class="error"></div>
+    </div>
+
+    <div id="loading-view" class="loading">
+      正在深度思考...<br>
+      <small>(寻找另一种声音)</small>
+    </div>
+
+    <div id="result-view" class="result">
+      <!-- 新增：评分卡片 -->
+      <div class="card" id="score-card" style="border-left-color: #f59e0b;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 style="margin: 0;">🛡️ 信源可信度评分</h2>
+          <span id="score-value" style="font-size: 24px; font-weight: bold; color: #f59e0b;">--</span>
+        </div>
+        <div style="background: #e5e7eb; height: 6px; border-radius: 3px; margin: 8px 0;">
+          <div id="score-bar" style="width: 0%; height: 100%; background: #f59e0b; border-radius: 3px; transition: width 0.5s;"></div>
+        </div>
+        <p id="score-reason" style="font-size: 12px; color: #6b7280;">正在评估...</p>
+      </div>
+
+      <div class="card">
+        <h2>💡 反面观点 / 批判性思考</h2>
+        <p id="counter-text">...</p>
+      </div>
+      <div class="card" style="border-left-color: #10b981;">
+        <h2>🔍 缺失背景 / 客观事实</h2>
+        <p id="context-text">...</p>
+      </div>
+      <button id="reset-btn" style="background-color: #e5e7eb; color: #374151;">分析其它页面</button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
